@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RetailConnect")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+895ce93e2c099115cba0f3211e9c3dc6d6b0ebdc")]
 [assembly: System.Reflection.AssemblyProductAttribute("RetailConnect")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RetailConnect")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
