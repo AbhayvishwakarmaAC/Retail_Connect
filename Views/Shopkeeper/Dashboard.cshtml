@@ -1,0 +1,129 @@
+﻿@{
+    ViewData["Title"] = "Shopkeeper Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Shopkeeper Dashboard</h2>
+            <p class="text-muted mb-0">Manage your products and inventory</p>
+        </div>
+
+        <a asp-controller="Shopkeeper"
+           asp-action="AddProduct"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Product
+        </a>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted">Total Products</h6>
+                            <h2 class="fw-bold">@ViewBag.TotalProducts</h2>
+                        </div>
+                        <i class="bi bi-box-seam fs-1 text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted">Active Products</h6>
+                            <h2 class="fw-bold text-success">@ViewBag.ActiveProducts</h2>
+                        </div>
+                        <i class="bi bi-check-circle fs-1 text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6 class="text-muted">Out of Stock</h6>
+                            <h2 class="fw-bold text-danger">@ViewBag.OutOfStock</h2>
+                        </div>
+                        <i class="bi bi-exclamation-triangle fs-1 text-danger"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Product Management -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Product Management</h5>
+        </div>
+
+        <div class="card-body">
+            <p class="text-muted">
+                Add, update, view and deactivate your products.
+                Manage product prices, descriptions, images and stock.
+            </p>
+
+            <a asp-controller="Shopkeeper"
+               asp-action="Products"
+               class="btn btn-dark me-2">
+                <i class="bi bi-grid"></i> My Products
+            </a>
+
+            <a asp-controller="Shopkeeper"
+               asp-action="AddProduct"
+               class="btn btn-success">
+                <i class="bi bi-plus-lg"></i> Add New Product
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">Quick Actions</h5>
+        </div>
+
+        <div class="list-group list-group-flush">
+
+            <a asp-controller="Shopkeeper"
+               asp-action="Products"
+               class="list-group-item list-group-item-action py-3">
+                <i class="bi bi-box-seam me-2"></i>
+                Manage Products
+            </a>
+
+            <a asp-controller="Shopkeeper"
+               asp-action="AddProduct"
+               class="list-group-item list-group-item-action py-3">
+                <i class="bi bi-plus-circle me-2"></i>
+                Add Product
+            </a>
+
+            <a asp-controller="Shopkeeper"
+               asp-action="Orders"
+               class="list-group-item list-group-item-action py-3">
+                <i class="bi bi-cart-check me-2"></i>
+                Manage Orders
+            </a>
+
+        </div>
+    </div>
+
+</div>
