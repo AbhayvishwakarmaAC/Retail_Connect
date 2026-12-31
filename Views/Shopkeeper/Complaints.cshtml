@@ -1,0 +1,67 @@
+
+@model IEnumerable<RetailConnect.Models.Complaint>
+
+@{
+    ViewData["Title"] = "Complaints";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold mb-4">Customer Complaints</h2>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Subject</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <select class="form-select">
+                      <option>Pending</option>
+                      <option>In Progress</option>
+                      <option>Resolved</option>
+                </select>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var complaint in Model)
+                        {
+                            <tr>
+                                <td>@complaint.Id</td>
+                                <td>@complaint.CustomerName</td>
+                                <td>@complaint.Subject</td>
+                                <td>@complaint.Description</td>
+                                <td>@complaint.ComplaintDate.ToString("dd-MM-yyyy")</td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">
+                                        @complaint.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4">
+                                No complaints found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
