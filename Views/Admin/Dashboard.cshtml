@@ -1,0 +1,55 @@
+﻿@model RetailConnect.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <p class="text-muted">
+        Welcome to Retail Connect Admin Panel
+    </p>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5>Total Products</h5>
+                    <h2>@Model.TotalProducts</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5>Active Products</h5>
+                    <h2>@Model.ActiveProducts</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5>Inactive Products</h5>
+                    <h2>@Model.InactiveProducts</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h5>Total Stock</h5>
+                    <h2>@Model.TotalStock</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
